@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>AR Edu · Explora en 3D</title>
+
+  <!-- A-Frame 1.3.0 + AR.js 3.4.5 (combinación probada y estable) -->
+  <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@ar-js-org/ar.js@3.4.5/aframe/build/aframe-ar.js"></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===================== ESCENA AR ===================== -->
+  <a-scene
+    embedded
+    vr-mode-ui="enabled: false"
+    renderer="logarithmicDepthBuffer: true; precision: medium;"
+    arjs="sourceType: webcam; trackingMethod: best; debugUIEnabled: false; detectionMode: mono;">
+
+    <!-- Luz ambiental para que todo sea visible -->
+    <a-entity light="type: ambient; intensity: 0.75"></a-entity>
+    <a-entity light="type: directional; intensity: 0.4" position="1 2 1"></a-entity>
+
+    <!-- Marcador: por defecto el patrón "Hiro" (integrado en AR.js) -->
+    <a-marker id="marcador" preset="hiro" emitevents="true"
+              smooth="true" smoothCount="6" smoothTolerance="0.01" smoothThreshold="3">
+      <!-- Aquí app.js inserta la escena del tema activo -->
+      <a-entity id="mundo"></a-entity>
+    </a-marker>
+
+    <!-- Cámara + cursor que permite tocar los objetos 3D -->
+    <a-entity camera></a-entity>
+    <a-entity cursor="rayOrigin: mouse" raycaster="objects: .seleccionable; far: 100"></a-entity>
+  </a-scene>
+
+  <!-- ===================== INTERFAZ ===================== -->
+  <div id="ui">
+    <div id="cabecera">
+      <span class="logo">AR&nbsp;Edu</span>
+      <span class="sub">Apunta al marcador para empezar</span>
+    </div>
+
+    <!-- Panel de explicación -->
+    <div id="panel">
+      <h2 id="panel-titulo">Cargando…</h2>
+      <p id="panel-texto"></p>
+    </div>
+
+    <!-- Pista central -->
+    <div id="pista">
+      <span class="emoji">🎯</span>
+      Apunta la cámara al <b>marcador</b> para ver el modelo en 3D.
+    </div>
+
+    <!-- Botón de giro automático -->
+    <button id="btn-giro">⏸ Detener giro</button>
+
+    <!-- Chips de subtemas (planetas, capas, mecanismos) -->
+    <div id="chips"></div>
+
+    <!-- Barra de temas -->
+    <div id="temas">
+      <button class="btn-tema" data-tema="sistema-solar"><span class="ic">🪐</span>Sistema Solar</button>
+      <button class="btn-tema" data-tema="cuerpo-humano"><span class="ic">🧍</span>Cuerpo Humano</button>
+      <button class="btn-tema" data-tema="maquinas"><span class="ic">⚙️</span>Máquinas</button>
+    </div>
+  </div>
+
+  <!-- ===================== LÓGICA ===================== -->
+  <script src="js/content.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+/* style.css — Interfaz que se superpone sobre la vista de la cámara AR. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #000;
+}
+
+/* La escena de A-Frame ocupa todo el fondo (la cámara). */
+a-scene { position: fixed; top: 0; left: 0; width: 100%; height: 100%; }
+
+/* Capa de interfaz por encima del vídeo. */
+#ui {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;           /* deja pasar los toques al 3D... */
+}
+#ui button { pointer-events: auto; } /* ...pero los botones sí reciben toques */
+
+/* ---------- Encabezado ---------- */
+#cabecera {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.55), rgba(0,0,0,0));
+  color: #fff;
+}
+#cabecera .logo { font-size: 20px; font-weight: 700; letter-spacing: .3px; }
+#cabecera .sub  { font-size: 12px; opacity: .8; margin-left: auto; }
+
+/* ---------- Panel de explicación ---------- */
+#panel {
+  position: absolute;
+  top: 54px; left: 12px;
+  max-width: 340px;
+  width: calc(100% - 24px);
+  background: rgba(15, 20, 30, 0.82);
+  color: #f2f5fa;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 14px 16px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  pointer-events: auto;
+}
+#panel-titulo { font-size: 18px; font-weight: 700; margin: 0 0 6px; }
+#panel-texto  { font-size: 14px; line-height: 1.45; margin: 0; opacity: .95; }
+
+/* ---------- Pista central (buscar marcador) ---------- */
+#pista {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  padding: 16px 20px;
+  border-radius: 14px;
+  text-align: center;
+  font-size: 15px;
+  max-width: 300px;
+  transition: opacity .3s ease;
+}
+#pista .emoji { font-size: 34px; display: block; margin-bottom: 8px; }
+#pista.oculto { opacity: 0; pointer-events: none; }
+
+/* ---------- Chips (subtemas) ---------- */
+#chips {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 74px;
+  display: flex;
+  gap: 8px;
+  padding: 6px 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+#chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(20,26,38,0.8);
+  color: #e9eef6;
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.chip.activo { background: #3a7bd5; border-color: #3a7bd5; color: #fff; font-weight: 600; }
+
+/* ---------- Barra inferior de temas ---------- */
+#temas {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px 12px;
+  background: linear-gradient(to top, rgba(0,0,0,0.6), rgba(0,0,0,0));
+}
+.btn-tema {
+  flex: 1 1 0;
+  border: none;
+  background: rgba(30,36,50,0.85);
+  color: #cdd6e4;
+  font-size: 13px;
+  padding: 10px 6px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.btn-tema .ic { font-size: 20px; }
+.btn-tema.activo { background: #3a7bd5; color: #fff; }
+
+/* ---------- Botón flotante de giro ---------- */
+#btn-giro {
+  position: absolute;
+  right: 12px;
+  bottom: 120px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(20,26,38,0.85);
+  color: #fff;
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* Ocultar el botón de "VR" por si acaso aparece. */
+.a-enter-vr, .a-enter-ar { display: none !important; }

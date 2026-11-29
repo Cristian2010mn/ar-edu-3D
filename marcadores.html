@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AR Edu · Marcadores para imprimir</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+           color: #1b2430; margin: 0; padding: 24px; background: #f4f6fa; }
+    .hoja { max-width: 820px; margin: 0 auto 28px; background: #fff; padding: 28px;
+            border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    h2 { font-size: 18px; margin: 22px 0 8px; }
+    p  { line-height: 1.5; font-size: 14px; }
+    .nota { background: #eef4ff; border-left: 4px solid #3a7bd5; padding: 10px 14px;
+            border-radius: 6px; font-size: 13.5px; }
+    ol { font-size: 14px; line-height: 1.6; }
+
+    /* Marcador plano (Hiro) */
+    .hiro { text-align: center; }
+    .hiro img { width: 260px; height: 260px; border: 1px solid #ddd; }
+
+    /* Desarrollo (net) del cubo: cruz de 4x3 */
+    .cubo { display: grid; grid-template-columns: repeat(4, 5cm);
+            grid-template-rows: repeat(3, 5cm); justify-content: center; margin: 10px auto; }
+    .cara { border: 1px dashed #b7c0cc; display: flex; align-items: center;
+            justify-content: center; position: relative; background: #fff; }
+    .cara img { width: 4.2cm; height: 4.2cm; }       /* deja margen blanco alrededor */
+    .cara .etiqueta { position: absolute; top: 2px; left: 4px; font-size: 10px; color: #99a; }
+    .f-top    { grid-column: 2; grid-row: 1; }
+    .f-left   { grid-column: 1; grid-row: 2; }
+    .f-front  { grid-column: 2; grid-row: 2; }
+    .f-right  { grid-column: 3; grid-row: 2; }
+    .f-back   { grid-column: 4; grid-row: 2; }
+    .f-bottom { grid-column: 2; grid-row: 3; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .hoja { box-shadow: none; border-radius: 0; max-width: none; margin: 0; page-break-after: always; }
+      .no-print, .cara .etiqueta { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== MARCADOR PLANO ===================== -->
+  <div class="hoja">
+    <h1>1) Marcador plano (para empezar rápido)</h1>
+    <p>Es la forma más fácil de probar la app (página <b>index.html</b>). No necesitas imprimir:
+       puedes mostrar este marcador en la pantalla de otro móvil u ordenador y apuntarle con la cámara.
+       Si lo imprimes, que quede un <b>borde blanco</b> alrededor y sobre una superficie sin brillos.</p>
+    <div class="hiro">
+      <img src="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/hiro.png"
+           alt="Marcador Hiro" />
+      <p class="no-print" style="font-size:12px;color:#889;">Marcador «Hiro» (integrado en AR.js)</p>
+    </div>
+  </div>
+
+  <!-- ===================== CUBO DE 6 CARAS ===================== -->
+  <div class="hoja">
+    <h1>2) Cubo de 6 caras (estilo Merge)</h1>
+    <p>Para la página <b>cubo.html</b>. Imprime esta hoja, recorta el contorno de la cruz, dobla por las
+       líneas y pega para formar un cubo (o pega cada cuadrado en las caras de una caja o cubo de cartón).
+       Cada cara lleva un marcador distinto (valores 0 a 5); el modelo 3D aparecerá sobre la cara que estés mirando.</p>
+
+    <div class="cubo">
+      <div class="cara f-top"><span class="etiqueta">5 (arriba)</span>
+        <img src="https://raw.githubusercontent.com/nicolocarpignoli/artoolkit-barcode-markers-collection/master/3x3/5.png" alt="5"></div>
+      <div class="cara f-left"><span class="etiqueta">1 (izq.)</span>
+        <img src="https://raw.githubusercontent.com/nicolocarpignoli/artoolkit-barcode-markers-collection/master/3x3/1.png" alt="1"></div>
+      <div class="cara f-front"><span class="etiqueta">0 (frente)</span>
+        <img src="https://raw.githubusercontent.com/nicolocarpignoli/artoolkit-barcode-markers-collection/master/3x3/0.png" alt="0"></div>
+      <div class="cara f-right"><span class="etiqueta">2 (der.)</span>
+        <img src="https://raw.githubusercontent.com/nicolocarpignoli/artoolkit-barcode-markers-collection/master/3x3/2.png" alt="2"></div>
+      <div class="cara f-back"><span class="etiqueta">3 (atrás)</span>
+        <img src="https://raw.githubusercontent.com/nicolocarpignoli/artoolkit-barcode-markers-collection/master/3x3/3.png" alt="3"></div>
+      <div class="cara f-bottom"><span class="etiqueta">4 (abajo)</span>
+        <img src="https://raw.githubusercontent.com/nicolocarpignoli/artoolkit-barcode-markers-collection/master/3x3/4.png" alt="4"></div>
+    </div>
+
+    <div class="nota">
+      <b>Consejos para que rastree bien:</b> imprime en papel mate (sin brillo), mantén el borde blanco
+      alrededor de cada marcador, haz las caras de buen tamaño (≈4–5&nbsp;cm) y usa buena luz.
+    </div>
+
+    <h2 class="no-print">¿Prefieres otros marcadores?</h2>
+    <p class="no-print">Puedes generar e imprimir marcadores de código de barras correctos desde la
+       colección oficial: cada número (0, 1, 2…) es una cara. Están pensados para
+       <code>matrixCodeType: 3x3</code>, que es justo lo que usa <b>cubo.html</b>.
+       Fuente de las imágenes:
+       <a href="https://github.com/nicolocarpignoli/artoolkit-barcode-markers-collection" target="_blank" rel="noopener">
+       artoolkit-barcode-markers-collection</a>.</p>
+  </div>
+
+</body>
+</html>
